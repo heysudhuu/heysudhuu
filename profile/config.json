@@ -1,0 +1,124 @@
+{
+  "username": "heysudhuu",
+  "headerName": "SUDHU",
+  "fullName": "Sudhanshu Yadav",
+  "role": "CSE engineer building AI, vision & full-stack systems",
+  "location": "Chandigarh, India",
+  "avatar": "profile/avatar.jpg",
+  "about": [
+    {
+      "message": "shipping Smart Attendance & Universal Media Processor",
+      "date": "today"
+    },
+    {
+      "message": "exploring YOLOv8 pose estimation & cloud security",
+      "date": "this week"
+    },
+    {
+      "message": "built SHIELD toolkit & PhishGuard-AI threat scanner",
+      "date": "last month"
+    },
+    {
+      "message": "init: CSE undergrad @ Chandigarh University",
+      "date": "2024"
+    }
+  ],
+  "stack": [
+    { "name": "Python", "slug": "python" },
+    { "name": "JavaScript", "slug": "javascript" },
+    { "name": "Kotlin", "slug": "kotlin" },
+    { "name": "React", "slug": "react" },
+    { "name": "Next.js", "slug": "nextdotjs" },
+    { "name": "Node.js", "slug": "nodedotjs" },
+    { "name": "Tailwind", "slug": "tailwindcss" },
+    { "name": "FastAPI", "slug": "fastapi" },
+    { "name": "Spring", "slug": "springboot" },
+    { "name": "OpenCV", "slug": "opencv" },
+    { "name": "PostgreSQL", "slug": "postgresql" },
+    { "name": "Supabase", "slug": "supabase" },
+    { "name": "Redis", "slug": "redis" },
+    { "name": "Docker", "slug": "docker" },
+    { "name": "Linux", "slug": "linux" },
+    { "name": "Git", "slug": "git" }
+  ],
+  "projects": [
+    {
+      "name": "SHIELD",
+      "url": "https://github.com/heysudhuu/SHIELD",
+      "description": "Modular Python desktop cybersecurity toolkit with security-focused utilities.",
+      "language": "Python",
+      "languageColor": "#3572A5",
+      "tags": ["cybersecurity", "desktop", "toolkit"]
+    },
+    {
+      "name": "PhishGuard-AI",
+      "url": "https://github.com/heysudhuu/PhishGuard-AI",
+      "description": "AI phishing detection analyzing suspicious URLs and threat patterns.",
+      "language": "JavaScript",
+      "languageColor": "#f1e05a",
+      "tags": ["ai-security", "phishing", "web"]
+    },
+    {
+      "name": "Cricket AI Analyzer",
+      "url": "https://github.com/heysudhuu/cricket-ai-analyzer",
+      "description": "Pose estimation and computer vision analytics for cricket shot phases.",
+      "language": "Python",
+      "languageColor": "#3572A5",
+      "tags": ["yolov8", "opencv", "vision"]
+    },
+    {
+      "name": "Gesture Keyboard",
+      "url": "https://github.com/heysudhuu/Hand-Gesture-Controlled-Virtual-Keyboards",
+      "description": "Touchless virtual typing and desktop automation via real-time hand tracking.",
+      "language": "Python",
+      "languageColor": "#3572A5",
+      "tags": ["mediapipe", "opencv", "automation"]
+    }
+  ],
+  "links": [
+    {
+      "label": "Instagram",
+      "handle": "@hey.sudhu",
+      "url": "https://www.instagram.com/hey.sudhu",
+      "slug": "instagram"
+    },
+    {
+      "label": "GitHub",
+      "handle": "heysudhuu",
+      "url": "https://github.com/heysudhuu",
+      "slug": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "handle": "in/heysudhu",
+      "url": "https://www.linkedin.com/in/heysudhu",
+      "slug": "linkedin"
+    },
+    {
+      "label": "Email",
+      "handle": "say hello",
+      "url": "mailto:your-email@example.com",
+      "slug": "mail"
+    }
+  ],
+  "themes": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "muted": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"],
+      "avatarShades": ["#F1E2DD", "#F8DDD8", "#F7C6BF", "#F2A199", "#E85B58", "#E1141A", "#9A0B10"],
+      "accent": "#E1141A"
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "muted": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"],
+      "avatarShades": ["#24100F", "#3B0E11", "#5A0D12", "#7C1015", "#9A1218", "#E1141A", "#FF5A5E"],
+      "accent": "#FF5A5E"
+    }
+  }
+}
