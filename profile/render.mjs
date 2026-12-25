@@ -522,23 +522,26 @@ async function renderStack(theme) {
     const x = startX + c * (tileW + gap);
     const y = startY + r * (tileH + gap);
     const icon = getIconPath(item.slug);
-    const delay = (idx * 0.08).toFixed(2);
+    const delay = (idx * 0.075).toFixed(3);
     tiles += `
-<g class="tile" transform="translate(${x},${y})" style="animation-delay:${delay}s">
-  <rect width="${tileW}" height="${tileH}" rx="12" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="1.2"/>
-  <g transform="translate(${(tileW - 34) / 2}, 22) scale(${(34 / 24).toFixed(3)})" color="${theme.text}">
-    ${icon.svg}
+<g transform="translate(${x},${y})">
+  <g class="tile" style="animation-delay:${delay}s">
+    <rect width="${tileW}" height="${tileH}" rx="12" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="1.2"/>
+    <rect x="${tileW - 18}" y="12" width="6" height="6" rx="1.5" fill="${theme.squares[2]}" opacity="0.7"/>
+    <g transform="translate(${(tileW - 34) / 2}, 22) scale(${(34 / 24).toFixed(3)})" color="${theme.text}">
+      ${icon.svg}
+    </g>
+    <text x="${tileW / 2}" y="86" font-size="13.5" font-weight="700" fill="${theme.text}" text-anchor="middle">${esc(item.name)}</text>
   </g>
-  <text x="${tileW / 2}" y="86" font-size="13.5" font-weight="700" fill="${theme.text}" text-anchor="middle">${esc(item.name)}</text>
 </g>`;
   });
 
   const style = `
 @keyframes flipIn{
   0%,100%{opacity:1;transform:scaleX(1)}
-  2%{opacity:0;transform:scaleX(0.15)}
+  2%{opacity:0;transform:scaleX(0.08)}
   9%,84%{opacity:1;transform:scaleX(1)}
-  93%{opacity:0;transform:scaleX(0.15)}
+  93%{opacity:0;transform:scaleX(0.08)}
 }
 .tile{transform-box:fill-box;transform-origin:center;animation:flipIn 12s ease-in-out infinite}
 `;
