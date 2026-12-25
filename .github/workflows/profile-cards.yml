@@ -4,6 +4,20 @@ on:
   schedule:
     - cron: '17 3 * * *'
   workflow_dispatch:
+    inputs:
+      theme:
+        description: 'Color theme (leave as "config" to use profile/config.json)'
+        required: false
+        default: 'config'
+        type: choice
+        options:
+          - config
+          - red
+          - emerald
+          - blue
+          - purple
+          - amber
+          - cyan
   push:
     branches:
       - main
@@ -38,6 +52,19 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node profile/fetch.mjs
 
+      - name: Apply selected theme
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.theme != 'config' && inputs.theme != '' }}
+        env:
+          SELECTED_THEME: ${{ inputs.theme }}
+        run: |
+          node -e "
+            const fs = require('fs');
+            const p = 'profile/config.json';
+            const cfg = JSON.parse(fs.readFileSync(p, 'utf8'));
+            cfg.activeTheme = process.env.SELECTED_THEME;
+            fs.writeFileSync(p, JSON.stringify(cfg, null, 2) + '\n');
+          "
+
       - name: Render SVG cards and README
         run: node profile/render.mjs
 
@@ -46,7 +73,7 @@ jobs:
           if [ -n "$(git status --porcelain)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add README.md profile/cards
+            git add README.md profile/cards profile/config.json
             git commit -m "Update profile cards"
             git push
           else
