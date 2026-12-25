@@ -1002,9 +1002,16 @@ async function main() {
   fs.mkdirSync(cardsDir, { recursive: true });
   const avatarMatrix = await loadAvatarMatrix(40);
 
+  const cliTheme = process.argv.find((a) => a.startsWith('--theme='))?.split('=')[1];
+  const themeName = cliTheme || config.activeTheme || 'red';
+  const activeThemes = config.themePresets?.[themeName] || config.themes;
+  if (!activeThemes?.light || !activeThemes?.dark) {
+    throw new Error(`Unknown theme "${themeName}". Available: ${Object.keys(config.themePresets || {}).join(', ')}`);
+  }
+
   let count = 0;
   for (const mode of ['light', 'dark']) {
-    const theme = config.themes[mode];
+    const theme = activeThemes[mode];
     const outputs = [
       ['header', await renderHeader(theme, mode, avatarMatrix)],
       ['about', await renderAbout(theme)],
@@ -1030,7 +1037,7 @@ async function main() {
   }
 
   writeReadme();
-  console.log(`Rendered ${count} SVG cards into profile/cards/ and updated README.md (${data.sample ? 'sample data' : 'live GitHub data'}).`);
+  console.log(`Rendered ${count} SVG cards (${themeName} theme) into profile/cards/ and updated README.md (${data.sample ? 'sample data' : 'live GitHub data'}).`);
 }
 
 main().catch((err) => {

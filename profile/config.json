@@ -101,24 +101,133 @@
       "slug": "mail"
     }
   ],
-  "themes": {
-    "light": {
-      "card": "#FBF3EC",
-      "border": "#EAD3CC",
-      "text": "#1E0B0C",
-      "muted": "#7A5E5A",
-      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"],
-      "avatarShades": ["#F1E2DD", "#F8DDD8", "#F7C6BF", "#F2A199", "#E85B58", "#E1141A", "#9A0B10"],
-      "accent": "#E1141A"
+  "activeTheme": "red",
+  "themePresets": {
+    "red": {
+      "label": "Crimson Red",
+      "light": {
+        "card": "#FBF3EC",
+        "border": "#EAD3CC",
+        "text": "#1E0B0C",
+        "muted": "#7A5E5A",
+        "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"],
+        "avatarShades": ["#F1E2DD", "#F8DDD8", "#F7C6BF", "#F2A199", "#E85B58", "#E1141A", "#9A0B10"],
+        "accent": "#E1141A"
+      },
+      "dark": {
+        "card": "#140A0B",
+        "border": "#2E1A1C",
+        "text": "#FBF3EC",
+        "muted": "#A98F8B",
+        "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"],
+        "avatarShades": ["#24100F", "#3B0E11", "#5A0D12", "#7C1015", "#9A1218", "#E1141A", "#FF5A5E"],
+        "accent": "#FF5A5E"
+      }
     },
-    "dark": {
-      "card": "#140A0B",
-      "border": "#2E1A1C",
-      "text": "#FBF3EC",
-      "muted": "#A98F8B",
-      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"],
-      "avatarShades": ["#24100F", "#3B0E11", "#5A0D12", "#7C1015", "#9A1218", "#E1141A", "#FF5A5E"],
-      "accent": "#FF5A5E"
+    "emerald": {
+      "label": "Emerald Green",
+      "light": {
+        "card": "#F2FAF5",
+        "border": "#C9E8D5",
+        "text": "#0A1F14",
+        "muted": "#4B6F5C",
+        "squares": ["#DFEFE5", "#9BE9A8", "#40C463", "#26A641", "#006D32"],
+        "avatarShades": ["#DFEFE5", "#C3ECD0", "#9BE9A8", "#5CD678", "#30A14E", "#216E39", "#0E4429"],
+        "accent": "#16A34A"
+      },
+      "dark": {
+        "card": "#07110D",
+        "border": "#183326",
+        "text": "#E7FFF3",
+        "muted": "#82A896",
+        "squares": ["#10241A", "#0E4429", "#006D32", "#26A641", "#39D353"],
+        "avatarShades": ["#10241A", "#0B3320", "#0E4429", "#005528", "#006D32", "#26A641", "#39D353"],
+        "accent": "#39D353"
+      }
+    },
+    "blue": {
+      "label": "Electric Blue",
+      "light": {
+        "card": "#F2F7FD",
+        "border": "#C9DDF4",
+        "text": "#0A192F",
+        "muted": "#4D6482",
+        "squares": ["#DFE9F5", "#B6D8FF", "#60A5FA", "#2563EB", "#1E3A8A"],
+        "avatarShades": ["#DFE9F5", "#CFE3FB", "#B6D8FF", "#7AB6FC", "#3B82F6", "#1D4ED8", "#1E3A8A"],
+        "accent": "#2563EB"
+      },
+      "dark": {
+        "card": "#080E18",
+        "border": "#192840",
+        "text": "#EAF3FF",
+        "muted": "#88A0BF",
+        "squares": ["#101C2E", "#13315C", "#1D4ED8", "#3B82F6", "#60A5FA"],
+        "avatarShades": ["#101C2E", "#122645", "#13315C", "#1A4485", "#1D4ED8", "#3B82F6", "#60A5FA"],
+        "accent": "#60A5FA"
+      }
+    },
+    "purple": {
+      "label": "Violet Purple",
+      "light": {
+        "card": "#F7F3FD",
+        "border": "#DECFF5",
+        "text": "#190C2B",
+        "muted": "#66537E",
+        "squares": ["#EAE1F5", "#D8B4FE", "#A855F7", "#7C3AED", "#4C1D95"],
+        "avatarShades": ["#EAE1F5", "#E0C9FB", "#D8B4FE", "#C084FC", "#9333EA", "#6D28D9", "#4C1D95"],
+        "accent": "#7C3AED"
+      },
+      "dark": {
+        "card": "#0E0916",
+        "border": "#26183A",
+        "text": "#F5EEFF",
+        "muted": "#9E8BB5",
+        "squares": ["#191026", "#311657", "#5B21B6", "#8B5CF6", "#C084FC"],
+        "avatarShades": ["#191026", "#25133E", "#311657", "#481C8A", "#5B21B6", "#8B5CF6", "#C084FC"],
+        "accent": "#C084FC"
+      }
+    },
+    "amber": {
+      "label": "Amber Gold",
+      "light": {
+        "card": "#FDF8EF",
+        "border": "#EFE0C3",
+        "text": "#241605",
+        "muted": "#7A6344",
+        "squares": ["#F2E7D3", "#FCD38D", "#F59E0B", "#D97706", "#92400E"],
+        "avatarShades": ["#F2E7D3", "#F9DFB5", "#FCD38D", "#FBBF24", "#EA580C", "#C2410C", "#7C2D12"],
+        "accent": "#D97706"
+      },
+      "dark": {
+        "card": "#140D05",
+        "border": "#30210E",
+        "text": "#FFF7EA",
+        "muted": "#B09778",
+        "squares": ["#211608", "#4D2C06", "#92400E", "#D97706", "#FBBF24"],
+        "avatarShades": ["#211608", "#362107", "#4D2C06", "#703809", "#92400E", "#D97706", "#FBBF24"],
+        "accent": "#FBBF24"
+      }
+    },
+    "cyan": {
+      "label": "Cyber Cyan",
+      "light": {
+        "card": "#F0FAFA",
+        "border": "#C1E7E7",
+        "text": "#062124",
+        "muted": "#456F73",
+        "squares": ["#D9EFEF", "#99F6E4", "#2DD4BF", "#0D9488", "#115E59"],
+        "avatarShades": ["#D9EFEF", "#BEF0EA", "#99F6E4", "#5EEAD4", "#14B8A6", "#0F766E", "#134E4A"],
+        "accent": "#0D9488"
+      },
+      "dark": {
+        "card": "#061214",
+        "border": "#132E33",
+        "text": "#E6FFFD",
+        "muted": "#7BA8AB",
+        "squares": ["#0C2124", "#0E4247", "#0F766E", "#14B8A6", "#2DD4BF"],
+        "avatarShades": ["#0C2124", "#0C3135", "#0E4247", "#0F5B58", "#0F766E", "#14B8A6", "#2DD4BF"],
+        "accent": "#2DD4BF"
+      }
     }
   }
 }
