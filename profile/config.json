@@ -43,12 +43,20 @@
   ],
   "projects": [
     {
-      "name": "SHIELD",
-      "url": "https://github.com/heysudhuu/SHIELD",
-      "description": "Modular Python desktop cybersecurity toolkit with security-focused utilities.",
+      "name": "PREVU",
+      "url": "https://github.com/heysudhuu/prevu",
+      "description": "Student academic platform with university notes, PYQs, CBT practice, and exam tools.",
+      "language": "TypeScript",
+      "languageColor": "#3178c6",
+      "tags": ["nextjs", "supabase", "edtech"]
+    },
+    {
+      "name": "Cricket AI Analyzer",
+      "url": "https://github.com/heysudhuu/cricket-ai-analyzer",
+      "description": "Real-time cricket shot analysis with pose estimation and biomechanics feedback.",
       "language": "Python",
       "languageColor": "#3572A5",
-      "tags": ["cybersecurity", "desktop", "toolkit"]
+      "tags": ["yolov8", "opencv", "vision"]
     },
     {
       "name": "PhishGuard-AI",
@@ -59,20 +67,12 @@
       "tags": ["ai-security", "phishing", "web"]
     },
     {
-      "name": "Cricket AI Analyzer",
-      "url": "https://github.com/heysudhuu/cricket-ai-analyzer",
-      "description": "Pose estimation and computer vision analytics for cricket shot phases.",
+      "name": "SHIELD",
+      "url": "https://github.com/heysudhuu/SHIELD",
+      "description": "Modern Python cybersecurity toolkit with an intuitive desktop interface.",
       "language": "Python",
       "languageColor": "#3572A5",
-      "tags": ["yolov8", "opencv", "vision"]
-    },
-    {
-      "name": "Gesture Keyboard",
-      "url": "https://github.com/heysudhuu/Hand-Gesture-Controlled-Virtual-Keyboards",
-      "description": "Touchless virtual typing and desktop automation via real-time hand tracking.",
-      "language": "Python",
-      "languageColor": "#3572A5",
-      "tags": ["mediapipe", "opencv", "automation"]
+      "tags": ["cybersecurity", "desktop", "toolkit"]
     }
   ],
   "links": [

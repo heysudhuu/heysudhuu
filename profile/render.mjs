@@ -858,6 +858,8 @@ async function renderProjectCard(theme, proj, idx) {
 .pc{animation:cardIn 12s ease-in-out infinite}
 `;
 
+  const langLabel = proj.language || '';
+  const langDotX = W - 28 - langLabel.length * 7.8 - 14;
   const body = `
 <g class="pc" style="animation-delay:${delay}s">
   <rect x="28" y="28" width="10" height="10" rx="2.5" fill="${theme.accent}"/>
@@ -865,8 +867,8 @@ async function renderProjectCard(theme, proj, idx) {
   <text x="${W - 28}" y="38" font-size="15" fill="${theme.muted}" text-anchor="end">↗</text>
   ${descLines.map((ln, i) => `<text x="28" y="${70 + i * 22}" font-size="13.8" fill="${theme.muted}">${esc(ln)}</text>`).join('')}
   ${tagsSvg}
-  <circle cx="${W - 102}" cy="140" r="5" fill="${proj.languageColor || theme.accent}"/>
-  <text x="${W - 90}" y="144" font-size="12.5" fill="${theme.text}">${esc(proj.language)}</text>
+  <circle cx="${langDotX.toFixed(1)}" cy="140" r="5" fill="${proj.languageColor || theme.accent}"/>
+  <text x="${W - 28}" y="144" font-size="12.5" fill="${theme.text}" text-anchor="end">${esc(langLabel)}</text>
 </g>
 `;
 
