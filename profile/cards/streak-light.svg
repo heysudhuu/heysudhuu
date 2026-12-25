@@ -33,7 +33,7 @@ text{font-family:'JBMono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 <line x1="954" y1="80" x2="954" y2="232" stroke="#EAD3CC" stroke-width="1"/>
 <g transform="translate(972,92)">
   <text x="0" y="0" font-size="12" fill="#7A5E5A">TOTAL CONTRIBUTIONS</text>
-  <text x="0" y="28" font-size="26" font-weight="700" fill="#1E0B0C">281</text>
+  <text x="0" y="28" font-size="26" font-weight="700" fill="#1E0B0C">282</text>
 </g>
 <g transform="translate(972,152)">
   <text x="0" y="0" font-size="12" fill="#7A5E5A">CURRENT STREAK</text>
