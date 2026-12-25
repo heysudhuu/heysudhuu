@@ -958,32 +958,38 @@ ${bar}
 // ---------------------------------------------------------------------------
 // README.md generator
 // ---------------------------------------------------------------------------
-function pic(name, alt, width = '100%') {
-  return `<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/${name}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/${name}-light.svg"><img alt="${esc(alt)}" src="./profile/cards/${name}-dark.svg" width="${width}"></picture>`;
+function pic(name, alt, width = '100%', v = '') {
+  const q = v ? `?v=${v}` : '';
+  return `<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/${name}-dark.svg${q}"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/${name}-light.svg${q}"><img alt="${esc(alt)}" src="./profile/cards/${name}-dark.svg${q}" width="${width}"></picture>`;
 }
 
 function writeReadme() {
+  const cacheKey = crypto
+    .createHash('sha1')
+    .update(JSON.stringify({ t: data.fetchedAt || Date.now(), p: config.projects, th: config.activeTheme }))
+    .digest('hex')
+    .slice(0, 8);
   const projectLinks = config.projects.map(
-    (p, i) => `<a href="${esc(p.url)}">${pic(`project-${i + 1}`, `${p.name} — ${p.description}`, '49%')}</a>`
+    (p, i) => `<a href="${esc(p.url)}">${pic(`project-${i + 1}`, `${p.name} — ${p.description}`, '49%', cacheKey)}</a>`
   );
   const socialLinks = config.links.map(
-    (l, i) => `<a href="${esc(l.url)}">${pic(`link-${i + 1}`, `${l.label} (${l.handle})`, '23%')}</a>`
+    (l, i) => `<a href="${esc(l.url)}">${pic(`link-${i + 1}`, `${l.label} (${l.handle})`, '23%', cacheKey)}</a>`
   );
 
   const md = `<div align="center">
 
-${pic('header', `${config.fullName} — ${config.role}`)}
+${pic('header', `${config.fullName} — ${config.role}`, '100%', cacheKey)}
 
-${pic('about', 'About — git log')}
+${pic('about', 'About — git log', '100%', cacheKey)}
 
-${pic('stack', 'Tech stack')}
+${pic('stack', 'Tech stack', '100%', cacheKey)}
 
-${pic('stats', 'GitHub stats', '49%')}
-${pic('languages', 'Top languages', '49%')}
+${pic('stats', 'GitHub stats', '49%', cacheKey)}
+${pic('languages', 'Top languages', '49%', cacheKey)}
 
-${pic('streak', 'Contribution year and longest streak')}
+${pic('streak', 'Contribution year and longest streak', '100%', cacheKey)}
 
-${pic('projects-heading', 'Selected projects')}
+${pic('projects-heading', 'Selected projects', '100%', cacheKey)}
 
 ${projectLinks[0]}
 ${projectLinks[1]}
@@ -993,7 +999,7 @@ ${projectLinks[3]}
 
 ${socialLinks.join('\n')}
 
-${pic('footer', 'git push origin main — Everything up-to-date')}
+${pic('footer', 'git push origin main — Everything up-to-date', '100%', cacheKey)}
 
 </div>
 `;
