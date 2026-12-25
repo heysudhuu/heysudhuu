@@ -439,8 +439,11 @@ async function renderAbout(theme) {
   const rowH = 54;
   const H = 96 + rows.length * rowH + 22;
 
+  const lastUpdated = data.fetchedAt
+    ? `updated ${new Date(data.fetchedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}`
+    : '';
   const allText =
-    'about git log --graph (HEAD -> main) ' +
+    `about git log --graph (HEAD -> main) ${lastUpdated} ` +
     rows.map((r) => `${shortHash(r.message)} ${r.message} ${r.date}`).join(' ');
   const fontCSS = await getFontFaceCSS(allText, true);
 
@@ -488,6 +491,7 @@ async function renderAbout(theme) {
 <rect x="34" y="31" width="12" height="12" rx="3" fill="${theme.accent}"/>
 <text x="56" y="42" font-size="15" font-weight="700" fill="${theme.text}">about</text>
 <text x="116" y="42" font-size="14" fill="${theme.muted}">git log --graph</text>
+${lastUpdated ? `<text x="${W - 44}" y="42" font-size="12.5" fill="${theme.muted}" text-anchor="end">${esc(lastUpdated)}</text>` : ''}
 <line x1="34" y1="62" x2="${W - 34}" y2="62" stroke="${theme.border}" stroke-width="1"/>
 <line class="branch" x1="${lineX}" y1="${lineY1}" x2="${lineX}" y2="${lineY2}" stroke="${theme.squares[2]}" stroke-width="2.5" stroke-linecap="round"/>
 ${commitsSvg}
